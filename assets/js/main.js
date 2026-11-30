@@ -501,6 +501,14 @@ window.logosQuiet = function () { return document.documentElement.classList.cont
         b.textContent = fmt(v);
         if (window.__logosStatsIn && window.LogosCompta) window.LogosCompta(b);
       });
+      // Insercions: desglossament laborals · socials, en directe des de la fitxa d'actuació de la Intranet (SQL-133)
+      var stIns = document.querySelector('[data-cifra="inserciones"]');
+      if (stIns && d && (d.inserciones_laborales != null || d.inserciones_sociales != null)) {
+        var D = { ca: ["laborals", "socials"], es: ["laborales", "sociales"], en: ["employment", "social"], fr: ["professionnelles", "sociales"], ar: ["مهنية", "اجتماعية"] }[lang] || ["", ""];
+        var el = stIns.querySelector(".stat__desg");
+        if (!el) { el = document.createElement("em"); el.className = "stat__desg"; el.style.cssText = "display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:6px;opacity:.85"; stIns.appendChild(el); }
+        el.textContent = fmt(Number(d.inserciones_laborales) || 0) + " " + D[0] + " · " + fmt(Number(d.inserciones_sociales) || 0) + " " + D[1];
+      }
       if (!d || !d.intervenciones) return;
       var anys = (d.por_anio || []).filter(function (x) { return x && x.veces && Number(x.anio) >= 2000; });
       var desde = Number(d.desde) >= 2000 ? d.desde : (anys.length ? anys[0].anio : "");
